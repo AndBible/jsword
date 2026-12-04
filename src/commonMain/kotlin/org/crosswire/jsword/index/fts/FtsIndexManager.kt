@@ -70,6 +70,14 @@ class FtsIndexManager internal constructor(
     internal var deleteHook: ((Book) -> Unit)? = null
     private var policy: IndexPolicy = IndexPolicyAdapter()
 
+    /**
+     * Names the progress job of an index build for the user. The app sets it so the text comes from its own, translated
+     * string resources (JSword's `JSMsg` bundles are outside the app's translation flow); when null the JSword
+     * message is used. Read once per build, when the job is created.
+     */
+    @kotlin.concurrent.Volatile
+    var jobNameProvider: ((Book) -> String)? = null
+
     init { deleteCreatingLeftovers() }
 
     override var indexPolicy: IndexPolicy?
@@ -153,7 +161,7 @@ class FtsIndexManager internal constructor(
             book.indexStatus = IndexStatus.SCHEDULED
             val final = finalPath(book)
             val creating = creatingPath(final)
-            val jobName = JSMsg.gettext("Creating index. Processing {0}", book.initials)
+            val jobName = jobNameProvider?.invoke(book) ?: JSMsg.gettext("Creating index. Processing {0}", book.initials)
             val cancelled = kotlinx.atomicfu.atomic(false)
             val newJob = JobManager.createJob(Progress.CREATE_INDEX.replace("%s", book.initials), jobName) { cancelled.value = true }
             job = newJob

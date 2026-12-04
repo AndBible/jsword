@@ -72,6 +72,31 @@ class FtsIndexConcurrencyTest {
         BookData(b, k).getOsisFragment(false)
     }.also { managers += it }
 
+    @Test fun jobNameComesFromTheAppProviderNotJsMsg() {
+        val b = book()
+        val gate = Gate()
+        val m = manager(gate)
+        m.jobNameProvider = { "APP-NAME ${it.name}" }
+        val builder = thread { m.scheduleIndexCreation(b) }
+        assertTrue(gate.started.await(20, TimeUnit.SECONDS))
+        val job = assertNotNull(JobManager.findJob("CREATE_INDEX-${b.initials}"))
+        assertEquals("APP-NAME ${b.name}", job.jobName)
+        gate.release.countDown()
+        builder.join(30_000)
+    }
+
+    @Test fun jobNameFallsBackToJsMsgWithoutProvider() {
+        val b = book()
+        val gate = Gate()
+        val m = manager(gate)
+        val builder = thread { m.scheduleIndexCreation(b) }
+        assertTrue(gate.started.await(20, TimeUnit.SECONDS))
+        val job = assertNotNull(JobManager.findJob("CREATE_INDEX-${b.initials}"))
+        assertTrue(job.jobName.contains(b.initials), job.jobName)
+        gate.release.countDown()
+        builder.join(30_000)
+    }
+
     @Test fun twoSchedulesForOneBookBuildOnce() {
         val b = book()
         val baseline = Gate().also { it.release.countDown() }
