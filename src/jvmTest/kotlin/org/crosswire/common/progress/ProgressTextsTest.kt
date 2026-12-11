@@ -37,4 +37,20 @@ class ProgressTextsTest {
         job.done()
         assertEquals("APP done", job.sectionName)
     }
+
+    @Test
+    fun aThrowingProviderFallsBackToJSMsgAndNeverBreaksDone() {
+        ProgressTexts.installingBook = { error("closed") }
+        ProgressTexts.downloadingFiles = { error("closed") }
+        ProgressTexts.initializing = { error("closed") }
+        ProgressTexts.copyingConfigFile = { error("closed") }
+        ProgressTexts.done = { error("closed") }
+        assertEquals(JSMsg.gettext("Installing book: {0}", "KJV"), ProgressTexts.installingBookText("KJV"))
+        assertEquals(JSMsg.gettext("Downloading files"), ProgressTexts.downloadingFilesText())
+        assertEquals(JSMsg.gettext("Initializing"), ProgressTexts.initializingText())
+        assertEquals(JSMsg.gettext("Copying config file"), ProgressTexts.copyingConfigFileText())
+        val job = JobManager.createJob("progress-texts-throwing-done")
+        job.done()
+        assertEquals(JSMsg.gettext("Done"), job.sectionName)
+    }
 }
