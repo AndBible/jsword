@@ -25,6 +25,7 @@ import org.crosswire.common.util.LucidException
 import org.crosswire.common.util.NetUtil
 import org.crosswire.common.util.WebResource
 import org.crosswire.common.util.netUriSyntaxFailure
+import org.crosswire.common.progress.ProgressTexts
 import org.crosswire.jsword.JSMsg
 import org.crosswire.jsword.book.Book
 import org.crosswire.jsword.book.install.InstallException
@@ -134,7 +135,7 @@ open class HttpsSwordInstaller : AbstractSwordInstaller() {
     private suspend fun copy(job: Progress?, uri: KUri, dest: KUri?) {
         if (job != null) {
             // TRANSLATOR: Progress label for downloading one or more files.
-            job.sectionName = JSMsg.gettext("Downloading files")
+            job.sectionName = ProgressTexts.downloadingFilesText()
         }
 
         val wr = WebResource(uri, proxyHost, proxyPort)

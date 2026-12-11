@@ -24,7 +24,6 @@ package org.crosswire.common.progress
 
 import org.crosswire.common.util.NetUtil
 import org.crosswire.common.util.PropertyMap
-import org.crosswire.jsword.JSMsg
 import org.crosswire.common.util.Logger
 import org.crosswire.common.util.LoggerFactory
 import okio.IOException
@@ -319,7 +318,7 @@ internal constructor(
      */
     override fun done() {
         // TRANSLATOR: This shows up in a progress bar when progress is finished.
-        val sectionName = JSMsg.gettext("Done")
+        val sectionName = ProgressTexts.doneText()
 
         synchronized(lock) {
             finished = true

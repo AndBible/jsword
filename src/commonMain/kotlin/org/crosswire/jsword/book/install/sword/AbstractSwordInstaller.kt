@@ -42,6 +42,7 @@ import org.crosswire.common.util.KUri
 import org.crosswire.common.util.NetUtil
 import org.crosswire.common.util.StringUtil
 import org.crosswire.common.util.pathUri
+import org.crosswire.common.progress.ProgressTexts
 import org.crosswire.jsword.JSMsg
 import org.crosswire.jsword.JSOtherMsg
 import org.crosswire.jsword.book.AbstractBookList
@@ -239,7 +240,7 @@ abstract class AbstractSwordInstaller : AbstractBookList(), Installer, Comparabl
         val sbmd = book.bookMetaData as SwordBookMetaData
 
         // TRANSLATOR: Progress label indicating the installation of a book. {0} is a placeholder for the name of the book.
-        val jobName = JSMsg.gettext("Installing book: {0}", sbmd.name)
+        val jobName = ProgressTexts.installingBookText(sbmd.name)
         if (jobId == null) {
             jobId = Progress.INSTALL_BOOK.replace("%s", book.initials)
         }
@@ -253,7 +254,7 @@ abstract class AbstractSwordInstaller : AbstractBookList(), Installer, Comparabl
             job.beginJob(jobName)
 
             // TRANSLATOR: Progress label indicating the Initialization of installing of a book.
-            job.sectionName = JSMsg.gettext("Initializing")
+            job.sectionName = ProgressTexts.initializingText()
 
             temp = NetUtil.getTemporaryURI("swd", ZIP_SUFFIX)
 
@@ -274,7 +275,7 @@ abstract class AbstractSwordInstaller : AbstractBookList(), Installer, Comparabl
                 val jswordHome = fileSpelling(CWProject.instance().writableProjectDir!!)
                 SwordArchive.unpackZipSpelling(tempSpelling, jswordHome, false, SwordConstants.DIR_CONF, SwordConstants.DIR_DATA)
                 // TRANSLATOR: Progress label for installing the conf file for a book.
-                job.sectionName = JSMsg.gettext("Copying config file")
+                job.sectionName = ProgressTexts.copyingConfigFileText()
                 sbmd.library = pathUri(dldir.path)
                 SwordBookDriver.registerNewBook(sbmd)
             }
@@ -319,7 +320,7 @@ abstract class AbstractSwordInstaller : AbstractBookList(), Installer, Comparabl
     @Throws(InstallException::class, kotlin.coroutines.cancellation.CancellationException::class)
     override suspend fun reloadBookList() {
         // TRANSLATOR: Progress label for downloading one or more files.
-        val jobName = JSMsg.gettext("Downloading files")
+        val jobName = ProgressTexts.downloadingFilesText()
         val job = JobManager.createJob(Progress.RELOAD_BOOK_LIST, jobName, null)
 
         job.isNotifyUser = false
@@ -376,7 +377,7 @@ abstract class AbstractSwordInstaller : AbstractBookList(), Installer, Comparabl
     @Throws(InstallException::class, kotlin.coroutines.cancellation.CancellationException::class)
     override suspend fun downloadSearchIndex(book: Book, tempDest: KUri) {
         // TRANSLATOR: Progress label for downloading one or more files.
-        val jobName = JSMsg.gettext("Downloading files")
+        val jobName = ProgressTexts.downloadingFilesText()
         val bridge = CancelBridge()
         val job = JobManager.createJob(Progress.DOWNLOAD_SEARCH_INDEX.replace("%s", book.initials), jobName, bridge.canceller)
         job.beginJob(jobName)
