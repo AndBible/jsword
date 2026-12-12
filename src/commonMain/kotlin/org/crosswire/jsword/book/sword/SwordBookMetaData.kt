@@ -655,7 +655,9 @@ class SwordBookMetaData : AbstractBookMetaData {
 
         // The book type represents the underlying category of book.
         // Fine tune it here.
-        if (focusedCategory == BookCategory.OTHER) {
+        // Category=Images (e.g. Lineage, DoreWoodcuts as RawGenBook, DoreWoodcutsCom as RawCom) says what the book
+        // contains, not how it is keyed: open it as its driver's category so front-ends list and read it (#34).
+        if (focusedCategory == BookCategory.OTHER || focusedCategory == BookCategory.IMAGES) {
             focusedCategory = bookType!!.bookCategory
         }
         // A tree-keyed type (RawGenBook) creates a tree-backed SwordGenBook, never a verse-based passage book.

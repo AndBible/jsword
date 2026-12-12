@@ -41,4 +41,17 @@ class GenBookCategoryTest {
         assertEquals(BookCategory.BIBLE, metadata("RawText", "Biblical Texts").bookCategory)
         assertEquals(BookCategory.COMMENTARY, metadata("RawCom", "Commentaries").bookCategory)
     }
+
+    /** Issue #34: `Category=Images` books (Lineage, DoreWoodcuts, DoreWoodcutsCom) open as their driver's category. */
+    @Test
+    fun imagesCategoryUsesTheDriversCategory() {
+        for ((driver, expected) in listOf(
+            "RawGenBook" to BookCategory.GENERAL_BOOK,
+            "RawCom" to BookCategory.COMMENTARY,
+            "zCom" to BookCategory.COMMENTARY,
+            "RawLD" to BookCategory.DICTIONARY,
+        )) {
+            assertEquals(expected, metadata(driver, "Images").bookCategory, driver)
+        }
+    }
 }
