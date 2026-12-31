@@ -1,12 +1,21 @@
 # JSword - Free Bible Study Software
 
-[![](https://github.com/AndBible/jsword/workflows/Java%20CI%20with%20Gradle/badge.svg)](https://github.com/AndBible/jsword/actions?query=workflow%3A%22Java+CI+with+Gradle%22)
-[![](https://jitpack.io/v/AndBible/jsword.svg)](https://jitpack.io/#AndBible/jsword)
+> [!IMPORTANT]
+> **This repository is archived and no longer maintained.**
+> [AndBible](https://github.com/AndBible/and-bible) now uses
+> [**kotlin-sword**](https://github.com/AndBible/kotlin-sword), a Kotlin Multiplatform library derived from this
+> code. Its repository contains the full commit history of JSword.
+>
+> - Problems and pull requests that concern AndBible: [kotlin-sword](https://github.com/AndBible/kotlin-sword) or
+>   [and-bible](https://github.com/AndBible/and-bible).
+> - If you need a Java library, use the original [crosswire/jsword](https://github.com/crosswire/jsword).
 
-And Bible fork of JSword. Should be mostly compatible with 
-Crosswire's upstream repository, but has some additional functions etc. 
-that are needed in And Bible. Only android-specific thing is that 
-default gradle configuration also uses slf4j-android-logger.
+## About this fork
 
-Moreover, it has community-provided translations of  BibleNames 
+And Bible fork of JSword. It was mostly compatible with 
+Crosswire's upstream repository, but had some additional functions etc. 
+that were needed in And Bible. Only android-specific thing was that 
+default gradle configuration also used slf4j-android-logger.
+
+Moreover, it had community-provided translations of  BibleNames 
 from [Transifex](https://www.transifex.com/mjdenham/andbible/biblenames/).
